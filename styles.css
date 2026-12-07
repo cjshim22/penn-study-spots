@@ -365,3 +365,16 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .drawer-hero { height: 190px; }
 @media (min-width: 1024px) { .drawer-hero { height: 220px; } }
 .photo-credit { position: absolute; right: 8px; bottom: 6px; z-index: 2; font-size: 10.5px; color: #fff; background: rgba(0,0,0,.45); padding: 2px 6px; border-radius: 4px; text-decoration: none; }
+
+/* ================= What's new / feedback ================= */
+.app[data-view="updates"] .view-updates { display: block; }
+.feedback-card { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; border-left: 4px solid var(--red); }
+.feedback-card p { margin-top: 4px; line-height: 1.45; }
+.changelog { list-style: none; margin: 20px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); }
+.change { position: relative; margin-bottom: 22px; }
+.change::before { content: ""; position: absolute; left: -25px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); border: 2px solid var(--bg); }
+.change time { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+.change p { margin-top: 6px; line-height: 1.5; font-size: 15px; }
+.change p span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+.change .fixed { background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); }
+.change .fixed span { color: var(--red); }

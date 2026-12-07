@@ -25,6 +25,8 @@
       <button data-go="saved" type="button"><span class="ni"><i data-icon="bookmark"></i></span>Saved</button>
       <button class="pick-open" type="button"><span class="ni"><i data-icon="sparkles"></i></span>Pick for me</button>
       <a id="suggestBtn" href="#" target="_blank" rel="noopener"><span class="ni"><i data-icon="plus"></i></span>Suggest a spot</a>
+      <button data-go="updates" type="button"><span class="ni"><i data-icon="megaphone"></i></span>What's new</button>
+      <a class="feedback-link" href="#" target="_blank" rel="noopener"><span class="ni"><i data-icon="message-square"></i></span>Send feedback</a>
       <button class="about-open" type="button"><span class="ni"><i data-icon="info"></i></span>About</button>
     </nav>
     <p class="side-foot">A project that helps Penn students find the right place to study. Not an official University site.</p>
@@ -35,6 +37,7 @@
     <a class="brand" href="#" data-go="discover"><span class="brand-text">Study Spots<span class="at">@</span>Penn</span></a>
     <div class="head-actions">
       <a class="icon-btn" id="suggestBtnMobile" href="#" target="_blank" rel="noopener" aria-label="Suggest a spot"><i data-icon="plus"></i></a>
+      <button class="icon-btn" data-go="updates" type="button" aria-label="What's new and feedback"><i data-icon="message-square"></i></button>
       <button class="icon-btn about-open" type="button" aria-label="About"><i data-icon="info"></i></button>
     </div>
   </header>
@@ -115,6 +118,18 @@
     </section>
 
     <!-- SAVED -->
+    <section class="view view-updates" data-view="updates">
+      <div class="rank-top"><h1>What's new</h1><p class="muted">Changes made because of what students told us.</p></div>
+      <div class="feedback-card">
+        <div>
+          <b>Something wrong or missing?</b>
+          <p class="muted small">Wrong hours, a spot we're missing, a bug, an idea: every message is read, and fixes are listed below.</p>
+        </div>
+        <a class="btn btn-primary feedback-link" href="#" target="_blank" rel="noopener"><i data-icon="message-square"></i> Send feedback</a>
+      </div>
+      <ol class="changelog" id="changelog"></ol>
+    </section>
+
     <section class="view view-saved" data-view="saved">
       <div class="rank-top"><h1>Saved</h1><p class="muted">Spots you've bookmarked, saved in this browser.</p></div>
       <ol class="rank-list" id="savedList"></ol>
@@ -183,6 +198,7 @@
     <p><b>Scores</b> are out of 10 (the average 1–5 star survey rating × 2). Spots marked <span class="badge badge-survey">Survey</span> were on the original survey map. Spots marked <b>New</b> haven't been rated yet: their descriptions are a starting point until students review them.</p>
     <p class="muted small">Hours are typical semester hours and change during breaks and finals. Check the official link on each spot before you go.</p>
     <p id="reviewCta"></p>
+    <p class="small"><a class="feedback-link" href="#" target="_blank" rel="noopener">Send feedback</a> · <a href="#" data-go="updates">See what's changed</a></p>
     <div class="modal-actions"><button class="btn btn-primary" value="close" type="submit">Got it</button></div>
   </form>
 </dialog>
@@ -190,6 +206,7 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="assets/icons.js"></script>
 <script src="assets/reviews.js"></script>
+<script src="data/changelog.js"></script>
 <script src="data/campuses.js"></script>
 <script src="data/penn.js"></script>
 <script src="app.js"></script>

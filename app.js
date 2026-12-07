@@ -8,6 +8,8 @@ const CONFIG = {
   // Paste the "Publish to web" CSV link of the form's response sheet here, and ratings update by themselves.
   // See FORM-SETUP.md for the steps.
   responsesCsvUrl: "",
+  // Link to the short feedback form (see FORM-SETUP.md, part 2). Until it's set, feedback opens a GitHub issue.
+  feedbackFormUrl: "",
   // Photos: put a photo named after the spot's id in assets/photos/ (e.g. assets/photos/van-pelt.jpg)
   photoFolder: "assets/photos/",
   // Where "Suggest a spot" goes. A Google Form link works great here too.
@@ -318,6 +320,18 @@ function renderRankings() {
   $$(".chip").forEach((c) => c.classList.toggle("active", state.filters.has(c.dataset.filter)));
 }
 
+function renderUpdates() {
+  const log = window.CHANGELOG || [];
+  const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  $("#changelog").innerHTML = log.map((e) => `
+    <li class="change">
+      <time>${escapeHtml(fmt(e.date))}</time>
+      <p class="said"><span>You said</span>${escapeHtml(e.said)}</p>
+      <p class="fixed"><span>We changed</span>${escapeHtml(e.fixed)}</p>
+      ${e.source ? `<p class="muted small">${escapeHtml(e.source)}</p>` : ""}
+    </li>`).join("");
+}
+
 function renderSaved() {
   const items = sortSpots(spots.filter((s) => state.favorites.has(s.id)));
   $("#savedList").innerHTML = items.length
@@ -345,6 +359,7 @@ function render() {
   renderDiscover();
   renderRankings();
   renderSaved();
+  renderUpdates();
   renderMap();
 }
 
@@ -554,6 +569,8 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("dialog")) {
     const pick = e.target.closest("[data-pick]");
     if (pick) { $("#pickModal").close(); openDrawer(pick.dataset.pick); }
+    const goIn = e.target.closest("[data-go]");
+    if (goIn) { e.preventDefault(); e.target.closest("dialog").close(); go(goIn.dataset.go); }
     return;
   }
   const goBtn = e.target.closest("[data-go]");
@@ -618,6 +635,8 @@ $("#pickGo").addEventListener("click", () => {
       ${scoreBubble(s)}
     </button>`).join("");
 });
+const feedbackUrl = CONFIG.feedbackFormUrl || "https://github.com/cjshim22/penn-study-spots/issues/new?title=Feedback%3A%20";
+$$(".feedback-link").forEach((a) => (a.href = feedbackUrl));
 for (const id of ["#suggestBtn", "#suggestBtnMobile"]) {
   if (CONFIG.suggestSpotUrl) $(id).href = CONFIG.suggestSpotUrl; else $(id).hidden = true;
 }

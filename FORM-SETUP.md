@@ -55,3 +55,29 @@ Commit the change and you're done. Google refreshes the published CSV about ever
 - **Score:** the average of the original survey ratings plus every form rating, shown out of 10.
 - **Noise, groups and outlets:** once a spot has 3 or more form answers, these come from the students' answers (the middle value) instead of the starter info.
 - **Quotes:** up to 3 recent quotes per spot, only from people who answered "Yes" to showing them, credited by initials only.
+
+---
+
+# Part 2: Feedback form ("Send feedback" button)
+
+This second, shorter form is for problems and ideas about the website itself, not ratings. Make a new Google Form called **"Study Spots@Penn feedback"**:
+
+| # | Question | Type | Options |
+|---|----------|------|---------|
+| 1 | **What kind of feedback is it?** | Multiple choice, required | Something is wrong (hours, location, info) / A spot is missing / Bug or something broken / Idea or suggestion / Other |
+| 2 | **Which spot or page is it about?** | Short answer | |
+| 3 | **Tell us more** | Paragraph, required | |
+| 4 | **How easy was it to find a study spot on the site?** | Linear scale 1–5 | 1 = Very hard, 5 = Very easy |
+| 5 | **What device were you using?** | Multiple choice | Phone / Laptop or desktop / Tablet |
+| 6 | **Email, if you'd like a reply (optional)** | Short answer | |
+
+Paste the form's link into `feedbackFormUrl` at the top of `app.js`. Every "Send feedback" button on the site then opens it.
+
+Don't publish this form's answers. They're only for you.
+
+## Your feedback routine
+
+1. About once a week, read new feedback in the form's Responses tab (or its linked Sheet).
+2. Add a **Status** column in the Sheet (New / Fixed / Won't fix) and fill it in.
+3. When you fix something, add an entry to the top of `data/changelog.js`. It appears on the site's **What's new** page as "You said… / We changed…".
+4. Keep a count (responses received, issues fixed, average "how easy" score before and after). Those numbers are what make a good resume line.
