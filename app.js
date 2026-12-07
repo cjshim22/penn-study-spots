@@ -13,22 +13,22 @@ const CONFIG = {
 // ---- Featured lists (shown on Discover). Add your own! ----------------------
 // Each list picks spots with a rule, then keeps the best few by score.
 const LISTS = [
-  { id: "quiet",   title: "Top 5 quiet spots",       emoji: "🤫", colors: ["#0b2a5b", "#3b6fb6"], max: 5, rule: (s) => s.noise <= 2 },
-  { id: "groups",  title: "Best for group projects",  emoji: "👥", colors: ["#8a1c1c", "#d0573c"], max: 5, rule: (s) => s.group && s.noise >= 2 },
-  { id: "pretty",  title: "Most beautiful",          emoji: "✨", colors: ["#5b2c83", "#b06ab3"], max: 5, rule: (s) => hasTag(s, /beautiful|views|rooftop|historic|architecture|garden|natural light|modern/i) },
-  { id: "gems",    title: "Hidden gems",             emoji: "💎", colors: ["#0f6b5c", "#47a68f"], max: 5, rule: (s) => hasTag(s, /hidden gem|cozy|calm|small|peaceful/i) },
-  { id: "late",    title: "Open late tonight",       emoji: "🌙", colors: ["#1d1f3a", "#4a4f8c"], max: 5, rule: (s) => { const h = todaysHours(s); return h && h[1] >= 23.5; } },
-  { id: "charge",  title: "Charge up",               emoji: "🔌", colors: ["#9a5b00", "#e0a100"], max: 5, rule: (s) => s.outlets >= 3 },
+  { id: "quiet",   title: "Top 5 quiet spots",       emoji: "🤫", colors: ["#011f5b", "#2f5fa8"], max: 5, rule: (s) => s.noise <= 2 },
+  { id: "groups",  title: "Best for group projects",  emoji: "👥", colors: ["#7a0000", "#c8102e"], max: 5, rule: (s) => s.group && s.noise >= 2 },
+  { id: "pretty",  title: "Most beautiful",          emoji: "✨", colors: ["#011f5b", "#990000"], max: 5, rule: (s) => hasTag(s, /beautiful|views|rooftop|historic|architecture|garden|natural light|modern/i) },
+  { id: "gems",    title: "Hidden gems",             emoji: "💎", colors: ["#0a3477", "#5b8fd6"], max: 5, rule: (s) => hasTag(s, /hidden gem|cozy|calm|small|peaceful/i) },
+  { id: "late",    title: "Open late tonight",       emoji: "🌙", colors: ["#000e2e", "#011f5b"], max: 5, rule: (s) => { const h = todaysHours(s); return h && h[1] >= 23.5; } },
+  { id: "charge",  title: "Charge up",               emoji: "🔌", colors: ["#990000", "#e04848"], max: 5, rule: (s) => s.outlets >= 3 },
   { id: "survey",  title: "The original survey map", emoji: "📋", colors: ["#990000", "#011f5b"], max: 10, rule: (s) => s.survey },
 ];
 
 // ---- Lookups ----------------------------------------------------------------
 const TYPES = {
-  "library":        { label: "Library",           icon: "📚", color: "#0b2a5b" },
-  "academic":       { label: "Academic building", icon: "🏛️", color: "#5b2c83" },
+  "library":        { label: "Library",           icon: "📚", color: "#011f5b" },
+  "academic":       { label: "Academic building", icon: "🏛️", color: "#2f5fa8" },
   "student-center": { label: "Student space",     icon: "🛋️", color: "#990000" },
-  "cafe":           { label: "Café",              icon: "☕", color: "#9a5b00" },
-  "outdoor":        { label: "Outdoors",          icon: "🌳", color: "#2e7d32" },
+  "cafe":           { label: "Café",              icon: "☕", color: "#c8102e" },
+  "outdoor":        { label: "Outdoors",          icon: "🌳", color: "#4b7f52" },
 };
 const NOISE = ["", "Silent", "Quiet", "Soft chatter", "Lively", "Loud"];
 const OUTLETS = ["", "Few outlets", "Some outlets", "Plenty of outlets"];
@@ -227,7 +227,7 @@ function renderDiscover() {
   const quotes = spots.flatMap((s) => (s.quotes || []).map((q) => ({ s, q })));
   $("#voices").innerHTML = quotes.map(({ s, q }) => `
     <article class="voice" data-id="${s.id}">
-      <div class="avatar">${escapeHtml(q.by.split(" ").map((w) => w[0]).join("").slice(0, 2))}</div>
+      <div class="avatar">${escapeHtml(q.by.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase())}</div>
       <div class="voice-body">
         <p><b>${escapeHtml(q.by)}</b> rated <b>${escapeHtml(s.name)}</b></p>
         <blockquote>“${escapeHtml(q.text)}”</blockquote>
@@ -434,10 +434,16 @@ for (const s of spots) {
     iconAnchor: [22, 36],
   });
   const m = L.marker([s.lat, s.lng], { icon, title: s.name, riseOnHover: true });
-  m.bindTooltip(() => `<b>${escapeHtml(s.name)}</b><br>${t.icon} ${NOISE[s.noise]} · ${openStatus(s).text}`, { direction: "top", offset: [0, -36] });
+  // A building name label sits under every pin, so people can see what's where
+  m.bindTooltip(escapeHtml(s.short || s.name), { permanent: true, direction: "bottom", offset: [0, 2], className: "pin-label" });
   m.on("click", () => openDrawer(s.id));
   markers[s.id] = m;
 }
+// Labels appear once you zoom in far enough for them not to pile up
+const LABEL_ZOOM = 16;
+map.on("zoomend", () => map.getContainer().classList.toggle("show-labels", map.getZoom() >= LABEL_ZOOM));
+map.getContainer().classList.toggle("show-labels", map.getZoom() >= LABEL_ZOOM);
+
 // The map can be hidden (phone tabs), so only move it while it's visible, and catch up when it's shown.
 const mapVisible = () => map.getContainer().clientWidth > 0;
 let mapFitted = false;
@@ -445,7 +451,11 @@ let pendingFocus = null;
 function refreshMap() {
   if (!mapVisible()) return;
   map.invalidateSize();
-  if (!mapFitted && spots.length) { map.fitBounds(L.latLngBounds(spots.map((s) => [s.lat, s.lng])).pad(0.08)); mapFitted = true; }
+  if (!mapFitted && spots.length) {
+    map.fitBounds(L.latLngBounds(spots.map((s) => [s.lat, s.lng])).pad(0.05), { animate: false });
+    if (map.getZoom() < LABEL_ZOOM) map.setView(campus.center, LABEL_ZOOM, { animate: false }); // close enough to read building names
+    mapFitted = true;
+  }
   if (pendingFocus) { map.setView(pendingFocus, Math.max(map.getZoom(), 17)); pendingFocus = null; }
 }
 function focusMap(latlng) {

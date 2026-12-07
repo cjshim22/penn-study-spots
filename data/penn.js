@@ -8,6 +8,7 @@
   Field guide:
     id        short unique name, lowercase with dashes (used in links)
     name      the name people see
+    short     short label shown on the map
     building  where it is
     type      one of: "library", "academic", "student-center", "cafe", "outdoor"
     lat, lng  map position. Find it by right-clicking a spot in Google Maps.
@@ -27,7 +28,7 @@
     tips      insider tips (list)
     link      official website (optional)
     survey    true if this spot was on the original Study Spots@Penn survey map
-    quotes    real student quotes from the survey: [{ text: "...", by: "Name" }]
+    quotes    real student quotes from the survey: [{ text: "...", by: "E.L." }] (initials only, to keep people anonymous)
 
   Hours are typical semester hours and change during breaks and finals,
   so the site always links to the official hours too.
@@ -49,6 +50,7 @@ registerCampus({
     id: "van-pelt",
     survey: true,
     name: "Van Pelt Library",
+    short: "Van Pelt",
     building: "Van Pelt-Dietrich Library Center, 3420 Walnut St",
     type: "library",
     lat: 39.952599, lng: -75.193901,
@@ -65,6 +67,7 @@ registerCampus({
     id: "fisher-fine-arts",
     survey: true,
     name: "Fisher Fine Arts Library",
+    short: "Fisher",
     building: "220 S 34th St",
     type: "library",
     lat: 39.951698, lng: -75.192703,
@@ -81,6 +84,7 @@ registerCampus({
     id: "huntsman",
     survey: true,
     name: "Huntsman Hall",
+    short: "Huntsman",
     building: "3730 Walnut St",
     type: "academic",
     lat: 39.952999, lng: -75.198196,
@@ -96,6 +100,7 @@ registerCampus({
   {
     id: "houston-hall",
     name: "Houston Hall",
+    short: "Houston Hall",
     building: "3417 Spruce St",
     type: "student-center",
     lat: 39.951, lng: -75.193901,
@@ -111,6 +116,7 @@ registerCampus({
     id: "rodin",
     survey: true,
     name: "Rodin College House Rooftop Lounge",
+    short: "Rodin",
     building: "3901 Locust Walk",
     type: "student-center",
     lat: 39.953201, lng: -75.201401,
@@ -121,13 +127,14 @@ registerCampus({
     tags: ["Rooftop", "Views", "Spacious"],
     about: "The top-floor lounge of the Rodin high-rise, with floor-to-ceiling windows over West Philly. Access is for residents and their guests.",
     tips: ["Go at sunset for the view.", "Ask a Rodin friend to swipe you in."],
-    quotes: [{ text: "I love to study in Rodin's rooftop lounge. It's so spacious and is a refreshing change of scenery.", by: "Eden L." }],
+    quotes: [{ text: "I love to study in Rodin's rooftop lounge. It's so spacious and is a refreshing change of scenery.", by: "E.L." }],
     link: "https://rodin.house.upenn.edu/"
   },
   {
     id: "steinberg-dietrich",
     survey: true,
     name: "Steinberg-Dietrich Hall",
+    short: "SH-DH",
     building: "3620 Locust Walk",
     type: "academic",
     lat: 39.9519, lng: -75.196098,
@@ -143,6 +150,7 @@ registerCampus({
   {
     id: "pcpse",
     name: "Perelman Center (PCPSE)",
+    short: "PCPSE",
     building: "133 S 36th St",
     type: "academic",
     lat: 39.953368, lng: -75.194596,
@@ -157,6 +165,7 @@ registerCampus({
   {
     id: "biotech-commons",
     name: "Holman Biotech Commons",
+    short: "Biotech Commons",
     building: "3610 Hamilton Walk",
     type: "library",
     lat: 39.94961, lng: -75.196009,
@@ -172,6 +181,7 @@ registerCampus({
     id: "amy-gutmann-hall",
     survey: true,
     name: "Amy Gutmann Hall",
+    short: "Amy Gutmann Hall",
     building: "3333 Chestnut St",
     type: "academic",
     lat: 39.954478, lng: -75.191193,
@@ -187,6 +197,7 @@ registerCampus({
   {
     id: "singh-center",
     name: "Singh Center for Nanotechnology",
+    short: "Singh Center",
     building: "3205 Walnut St",
     type: "academic",
     lat: 39.952801, lng: -75.188797,
@@ -201,6 +212,7 @@ registerCampus({
   {
     id: "education-commons",
     name: "Education Commons",
+    short: "Education Commons",
     building: "Weightman Hall, Franklin Field",
     type: "library",
     lat: 39.950311, lng: -75.189448,
@@ -215,6 +227,7 @@ registerCampus({
   {
     id: "math-physics-library",
     name: "Math/Physics/Astronomy Library",
+    short: "DRL Library",
     building: "David Rittenhouse Lab, 209 S 33rd St",
     type: "library",
     lat: 39.952099, lng: -75.189903,
@@ -229,6 +242,7 @@ registerCampus({
   {
     id: "annenberg",
     name: "Annenberg School Library",
+    short: "Annenberg",
     building: "3620 Walnut St",
     type: "library",
     lat: 39.95290, lng: -75.19625,
@@ -243,6 +257,7 @@ registerCampus({
   {
     id: "arch",
     name: "ARCH Building",
+    short: "ARCH",
     building: "3601 Locust Walk",
     type: "student-center",
     lat: 39.952301, lng: -75.195198,
@@ -257,6 +272,7 @@ registerCampus({
   {
     id: "kelly-writers-house",
     name: "Kelly Writers House",
+    short: "Writers House",
     building: "3805 Locust Walk",
     type: "student-center",
     lat: 39.952871, lng: -75.19956,
@@ -271,6 +287,7 @@ registerCampus({
   {
     id: "college-green",
     name: "College Green",
+    short: "College Green",
     building: "In front of Van Pelt, Locust Walk",
     type: "outdoor",
     lat: 39.95200, lng: -75.19400,
@@ -285,6 +302,7 @@ registerCampus({
   {
     id: "penn-museum",
     name: "Penn Museum Courtyard",
+    short: "Penn Museum",
     building: "3260 South St",
     type: "outdoor",
     lat: 39.949501, lng: -75.191803,
@@ -300,6 +318,7 @@ registerCampus({
     id: "starbucks-1920",
     survey: true,
     name: "1920 Commons Starbucks",
+    short: "Starbucks (1920 Commons)",
     building: "3800 Locust Walk",
     type: "cafe",
     lat: 39.952301, lng: -75.199402,
@@ -314,6 +333,7 @@ registerCampus({
   {
     id: "perry-world-house",
     name: "Perry World House",
+    short: "Perry World House",
     building: "3803 Locust Walk",
     type: "academic",
     lat: 39.952793, lng: -75.199322,
@@ -328,6 +348,7 @@ registerCampus({
   {
     id: "penn-bookstore",
     name: "Penn Bookstore Café",
+    short: "Bookstore Café",
     building: "3601 Walnut St",
     type: "cafe",
     lat: 39.9534, lng: -75.195099,
