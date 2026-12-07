@@ -7,7 +7,7 @@ const CONFIG = {
   reviewFormUrl: "https://forms.gle/5mP3ZhVRXwhtfjAw9",
   // Paste the "Publish to web" CSV link of the form's response sheet here, and ratings update by themselves.
   // See FORM-SETUP.md for the steps.
-  responsesCsvUrl: "",
+  responsesCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ9kV0K3WVSu-z5iapG9-KvPiek4txflVE_s_3J-FKcLw7ZRuQu5r-Mbc9xmN1wyzGwpjGeIy-0VFjN/pub?gid=841943377&single=true&output=csv",
   // Link to the short feedback form (see FORM-SETUP.md, part 2). Until it's set, feedback opens a GitHub issue.
   feedbackFormUrl: "https://forms.gle/F76mPNqXTLmPycCFA",
   // Photos: put a photo named after the spot's id in assets/photos/ (e.g. assets/photos/van-pelt.jpg)
