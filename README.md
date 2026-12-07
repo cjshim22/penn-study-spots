@@ -21,6 +21,7 @@ It started as a DSGN 0020 final project (a Google My Maps map built from a stude
 | `app.js` | How everything behaves (filters, map, quiz). Featured lists and settings are at the top. |
 | `data/penn.js` | **The Penn study spots. Edit this to add or change spots.** |
 | `data/campuses.js` | The list of campuses, so other schools or cities can be added later |
+| `assets/icons.js` | Line icons from [Lucide](https://lucide.dev) (ISC license) |
 | `vendor/leaflet/` | The map library ([Leaflet](https://leafletjs.com/), BSD license), stored here so the site never depends on another server |
 
 No build step and no API keys: it's plain HTML, CSS and JavaScript. Map tiles come free from OpenStreetMap/CARTO.

@@ -20,12 +20,12 @@
   <aside class="sidebar">
     <a class="brand" href="#" data-go="discover"><span class="brand-mark">S</span><span class="brand-text">Study Spots<span class="at">@</span>Penn</span></a>
     <nav class="side-nav">
-      <button data-go="discover" type="button"><span class="ni">🏠</span>Discover</button>
-      <button data-go="rankings" type="button"><span class="ni">🏆</span>Rankings</button>
-      <button data-go="saved" type="button"><span class="ni">🔖</span>Saved</button>
-      <button class="pick-open" type="button"><span class="ni">✨</span>Pick for me</button>
-      <a id="suggestBtn" href="#" target="_blank" rel="noopener"><span class="ni">➕</span>Suggest a spot</a>
-      <button class="about-open" type="button"><span class="ni">ℹ️</span>About</button>
+      <button data-go="discover" type="button"><span class="ni"><i data-icon="house"></i></span>Discover</button>
+      <button data-go="rankings" type="button"><span class="ni"><i data-icon="trophy"></i></span>Rankings</button>
+      <button data-go="saved" type="button"><span class="ni"><i data-icon="bookmark"></i></span>Saved</button>
+      <button class="pick-open" type="button"><span class="ni"><i data-icon="sparkles"></i></span>Pick for me</button>
+      <a id="suggestBtn" href="#" target="_blank" rel="noopener"><span class="ni"><i data-icon="plus"></i></span>Suggest a spot</a>
+      <button class="about-open" type="button"><span class="ni"><i data-icon="info"></i></span>About</button>
     </nav>
     <p class="side-foot">A student-made guide to studying at Penn. Not an official University site.</p>
   </aside>
@@ -34,8 +34,8 @@
   <header class="mobile-head">
     <a class="brand" href="#" data-go="discover"><span class="brand-text">Study Spots<span class="at">@</span>Penn</span></a>
     <div class="head-actions">
-      <a class="icon-btn" id="suggestBtnMobile" href="#" target="_blank" rel="noopener" aria-label="Suggest a spot">➕</a>
-      <button class="icon-btn about-open" type="button" aria-label="About">ℹ️</button>
+      <a class="icon-btn" id="suggestBtnMobile" href="#" target="_blank" rel="noopener" aria-label="Suggest a spot"><i data-icon="plus"></i></a>
+      <button class="icon-btn about-open" type="button" aria-label="About"><i data-icon="info"></i></button>
     </div>
   </header>
 
@@ -52,10 +52,10 @@
         <input class="search-input" type="search" placeholder="Search a spot, building or vibe" autocomplete="off" />
       </div>
       <div class="quick">
-        <button class="qchip" data-quick="open" type="button">🟢 Open now</button>
-        <button class="qchip" data-quick="quiet" type="button">🤫 Quiet</button>
-        <button class="qchip" data-quick="group" type="button">👥 Groups</button>
-        <button class="qchip" data-quick="near" type="button">📍 Near me</button>
+        <button class="qchip" data-quick="open" type="button"><i data-icon="clock"></i> Open now</button>
+        <button class="qchip" data-quick="quiet" type="button"><i data-icon="volume-x"></i> Quiet</button>
+        <button class="qchip" data-quick="group" type="button"><i data-icon="users"></i> Groups</button>
+        <button class="qchip" data-quick="near" type="button"><i data-icon="map-pin"></i> Near me</button>
       </div>
 
       <div class="section-head"><h2>Featured lists</h2><button class="see-all" data-go="rankings" type="button">See all</button></div>
@@ -129,17 +129,17 @@
 
   <!-- Phone bottom tabs -->
   <nav class="tabbar" aria-label="Main">
-    <button data-go="discover" type="button"><span>🏠</span>Discover</button>
-    <button data-go="rankings" type="button"><span>🏆</span>Rankings</button>
-    <button class="tab-pick pick-open" type="button" aria-label="Pick a spot for me"><span>✨</span></button>
-    <button data-go="map" type="button"><span>🗺️</span>Map</button>
-    <button data-go="saved" type="button"><span>🔖</span>Saved</button>
+    <button data-go="discover" type="button"><span><i data-icon="house"></i></span>Discover</button>
+    <button data-go="rankings" type="button"><span><i data-icon="trophy"></i></span>Rankings</button>
+    <button class="tab-pick pick-open" type="button" aria-label="Pick a spot for me"><span><i data-icon="sparkles"></i></span></button>
+    <button data-go="map" type="button"><span><i data-icon="map"></i></span>Map</button>
+    <button data-go="saved" type="button"><span><i data-icon="bookmark"></i></span>Saved</button>
   </nav>
 </div>
 
 <!-- Spot details -->
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Spot details">
-  <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close">✕</button>
+  <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close"><i data-icon="x"></i></button>
   <div id="drawerBody"></div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -187,6 +187,7 @@
 </dialog>
 
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="assets/icons.js"></script>
 <script src="data/campuses.js"></script>
 <script src="data/penn.js"></script>
 <script src="app.js"></script>

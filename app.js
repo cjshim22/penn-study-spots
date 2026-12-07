@@ -13,22 +13,22 @@ const CONFIG = {
 // ---- Featured lists (shown on Discover). Add your own! ----------------------
 // Each list picks spots with a rule, then keeps the best few by score.
 const LISTS = [
-  { id: "quiet",   title: "Top 5 quiet spots",       emoji: "🤫", colors: ["#011f5b", "#2f5fa8"], max: 5, rule: (s) => s.noise <= 2 },
-  { id: "groups",  title: "Best for group projects",  emoji: "👥", colors: ["#7a0000", "#c8102e"], max: 5, rule: (s) => s.group && s.noise >= 2 },
-  { id: "pretty",  title: "Most beautiful",          emoji: "✨", colors: ["#011f5b", "#990000"], max: 5, rule: (s) => hasTag(s, /beautiful|views|rooftop|historic|architecture|garden|natural light|modern/i) },
-  { id: "gems",    title: "Hidden gems",             emoji: "💎", colors: ["#0a3477", "#5b8fd6"], max: 5, rule: (s) => hasTag(s, /hidden gem|cozy|calm|small|peaceful/i) },
-  { id: "late",    title: "Open late tonight",       emoji: "🌙", colors: ["#000e2e", "#011f5b"], max: 5, rule: (s) => { const h = todaysHours(s); return h && h[1] >= 23.5; } },
-  { id: "charge",  title: "Charge up",               emoji: "🔌", colors: ["#990000", "#e04848"], max: 5, rule: (s) => s.outlets >= 3 },
-  { id: "survey",  title: "The original survey map", emoji: "📋", colors: ["#990000", "#011f5b"], max: 10, rule: (s) => s.survey },
+  { id: "quiet",   title: "Top 5 quiet spots",       icon: "volume-x", colors: ["#011f5b", "#2f5fa8"], max: 5, rule: (s) => s.noise <= 2 },
+  { id: "groups",  title: "Best for group projects",  icon: "users", colors: ["#7a0000", "#c8102e"], max: 5, rule: (s) => s.group && s.noise >= 2 },
+  { id: "pretty",  title: "Most beautiful",          icon: "sparkles", colors: ["#011f5b", "#990000"], max: 5, rule: (s) => hasTag(s, /beautiful|views|rooftop|historic|architecture|garden|natural light|modern/i) },
+  { id: "gems",    title: "Hidden gems",             icon: "gem", colors: ["#0a3477", "#5b8fd6"], max: 5, rule: (s) => hasTag(s, /hidden gem|cozy|calm|small|peaceful/i) },
+  { id: "late",    title: "Open late tonight",       icon: "moon", colors: ["#000e2e", "#011f5b"], max: 5, rule: (s) => { const h = todaysHours(s); return h && h[1] >= 23.5; } },
+  { id: "charge",  title: "Charge up",               icon: "plug", colors: ["#990000", "#e04848"], max: 5, rule: (s) => s.outlets >= 3 },
+  { id: "survey",  title: "The original survey map", icon: "clipboard-list", colors: ["#990000", "#011f5b"], max: 10, rule: (s) => s.survey },
 ];
 
 // ---- Lookups ----------------------------------------------------------------
 const TYPES = {
-  "library":        { label: "Library",           icon: "📚", color: "#011f5b" },
-  "academic":       { label: "Academic building", icon: "🏛️", color: "#2f5fa8" },
-  "student-center": { label: "Student space",     icon: "🛋️", color: "#990000" },
-  "cafe":           { label: "Café",              icon: "☕", color: "#c8102e" },
-  "outdoor":        { label: "Outdoors",          icon: "🌳", color: "#4b7f52" },
+  "library":        { label: "Library",           icon: "book-open", color: "#011f5b" },
+  "academic":       { label: "Academic building", icon: "landmark", color: "#2f5fa8" },
+  "student-center": { label: "Student space",     icon: "sofa", color: "#990000" },
+  "cafe":           { label: "Café",              icon: "coffee", color: "#c8102e" },
+  "outdoor":        { label: "Outdoors",          icon: "trees", color: "#4b7f52" },
 };
 const NOISE = ["", "Silent", "Quiet", "Soft chatter", "Lively", "Loud"];
 const OUTLETS = ["", "Few outlets", "Some outlets", "Plenty of outlets"];
@@ -123,7 +123,7 @@ function scoreBubble(spot, big = false) {
 function surveyLine(spot) {
   const f = spot.favorites, n = campus.survey?.responses;
   if (!f || !n) return "";
-  return `<p class="survey-line">📋 In the ${escapeHtml(campus.survey.when)} survey, <b>${f.named} of ${n}</b> students named this one of their favorite study spots${f.first ? `, and <b>${f.first}</b> picked it as #1` : ""}.</p>`;
+  return `<p class="survey-line">${icon("clipboard-list")} In the ${escapeHtml(campus.survey.when)} survey, <b>${f.named} of ${n}</b> students named this one of their favorite study spots${f.first ? `, and <b>${f.first}</b> picked it as #1` : ""}.</p>`;
 }
 function noiseMeter(n) {
   let bars = "";
@@ -173,6 +173,47 @@ function currentSpots() {
   return sortSpots(base.filter(matches));
 }
 
+
+// ---- Cover art (drawn in code, so there are no image files to manage) ----------
+function cover(name) {
+  return `<span class="feature-art" aria-hidden="true">${icon(name)}</span>`;
+}
+// A simple line illustration for each kind of spot, used until a real photo is added.
+const HERO = {
+  library: `
+    <path d="M120 70 L220 38 L320 70 Z" class="f2"/>
+    <rect x="128" y="70" width="184" height="10" class="f1"/>
+    ${[140, 172, 204, 236, 268, 300].map((x) => `<rect x="${x - 4}" y="84" width="8" height="58" class="f1"/>`).join("")}
+    <rect x="120" y="142" width="200" height="8" class="f1"/><rect x="110" y="150" width="220" height="8" class="f2"/>
+    <circle cx="220" cy="58" r="6" class="f3"/>`,
+  academic: `
+    <rect x="150" y="34" width="110" height="124" rx="2" class="f2"/>
+    ${Array.from({ length: 6 }, (_, r) => Array.from({ length: 5 }, (_, c) => `<rect x="${158 + c * 20}" y="${42 + r * 19}" width="14" height="13" class="f3"/>`).join("")).join("")}
+    <rect x="260" y="78" width="70" height="80" rx="2" class="f1"/>
+    ${[0, 1, 2].map((r) => `<rect x="268" y="${88 + r * 22}" width="54" height="12" class="f3"/>`).join("")}`,
+  "student-center": `
+    <rect x="140" y="60" width="160" height="98" class="f2"/>
+    <path d="M132 62 L220 30 L308 62 Z" class="f1"/>
+    <path d="M204 158 v-30 a16 16 0 0 1 32 0 v30 Z" class="f3"/>
+    ${[156, 182, 248, 274].map((x) => `<path d="M${x} 112 v-22 a8 8 0 0 1 16 0 v22 Z" class="f3"/>`).join("")}
+    <rect x="296" y="20" width="3" height="42" class="f1"/><path d="M299 22 h26 l-6 7 l6 7 h-26 Z" class="f3"/>`,
+  cafe: `
+    <rect x="150" y="70" width="140" height="88" class="f2"/>
+    <path d="M140 70 h160 l-10 22 h-140 Z" class="f1"/>
+    ${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${150 + i * 20} 70 h10 l-2 22 h-10 Z" class="f3"/>`).join("")}
+    <rect x="166" y="104" width="54" height="40" class="f3"/><rect x="236" y="104" width="38" height="54" class="f3"/>
+    <path d="M330 120 h26 v18 a13 13 0 0 1 -26 0 Z M356 124 a6 6 0 0 1 0 12" class="f1"/>
+    <path d="M338 112 q-4 -8 0 -16 M348 112 q-4 -8 0 -16" class="stroke"/>`,
+  outdoor: `
+    <path d="M0 150 Q110 120 220 140 T440 132 V180 H0 Z" class="f2"/>
+    ${[[130, 92, 30], [190, 80, 38], [300, 96, 28], [350, 106, 20]].map(([x, y, r]) => `<rect x="${x - 3}" y="${y}" width="6" height="${150 - y}" class="f1"/><circle cx="${x}" cy="${y}" r="${r}" class="f1"/>`).join("")}
+    <rect x="232" y="136" width="46" height="5" class="f3"/><rect x="236" y="141" width="3" height="10" class="f3"/><rect x="271" y="141" width="3" height="10" class="f3"/>`,
+};
+function heroArt(type) {
+  return `<svg class="hero-art" viewBox="0 0 440 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="0" y="158" width="440" height="22" class="f1"/>${HERO[type] || HERO.library}</svg>`;
+}
+
 // ---- Rendering ----------------------------------------------------------------
 function rowHtml(spot, rank) {
   const t = TYPES[spot.type] || TYPES.library;
@@ -182,12 +223,12 @@ function rowHtml(spot, rank) {
   <li class="row ${state.selected === spot.id ? "selected" : ""}" data-id="${spot.id}" tabindex="0">
     <div class="row-main">
       <h3>${rank ? `<span class="rank">${rank}.</span> ` : ""}${escapeHtml(spot.name)}</h3>
-      <div class="row-sub">${t.icon} ${t.label} · ${NOISE[spot.noise]}${spot.group ? " · Groups" : ""}${spot.survey ? ' · <span class="badge badge-survey">Survey</span>' : ""}</div>
-      <div class="row-sub">${statusHtml(spot)}${walk ? ` · 🚶 ${walk} min` : ""}</div>
+      <div class="row-sub type-line" style="--c:${t.color}">${icon(t.icon, "sm")} ${t.label} · ${NOISE[spot.noise]}${spot.group ? " · Groups" : ""}${spot.survey ? ' · <span class="badge badge-survey">Survey</span>' : ""}</div>
+      <div class="row-sub">${statusHtml(spot)}${walk ? ` · ${icon("footprints", "sm")} ${walk} min` : ""}</div>
     </div>
     <div class="row-side">
       ${scoreBubble(spot)}
-      <button class="save ${fav ? "on" : ""}" data-fav="${spot.id}" type="button" aria-label="${fav ? "Remove from saved" : "Save"}">${fav ? "🔖" : "＋"}</button>
+      <button class="save ${fav ? "on" : ""}" data-fav="${spot.id}" type="button" aria-label="${fav ? "Remove from saved" : "Save"}">${icon(fav ? "bookmark-check" : "bookmark")}</button>
     </div>
   </li>`;
 }
@@ -200,7 +241,7 @@ function renderDiscover() {
     if (!items.length) return "";
     const saved = items.filter((s) => state.favorites.has(s.id)).length;
     return `<button class="feature" type="button" data-list="${l.id}" style="--a:${l.colors[0]};--b:${l.colors[1]}">
-      <span class="feature-emoji">${l.emoji}</span>
+      ${cover(l.icon)}<span class="feature-icon">${icon(l.icon)}</span>
       <span class="feature-title">${escapeHtml(l.title)}</span>
       <span class="feature-sub">${items.length} spots · you've saved ${saved}</span>
     </button>`;
@@ -210,7 +251,7 @@ function renderDiscover() {
   $("#openCount").textContent = `${open.length} of ${spots.length}`;
   $("#openNow").innerHTML = open.length
     ? open.slice(0, 5).map((s, i) => rowHtml(s, i + 1)).join("") + (open.length > 5 ? `<li class="more"><button class="see-all" type="button" data-quick="open">See all ${open.length} open spots →</button></li>` : "")
-    : `<li class="empty">Everything's closed right now. 😴 College Green and Rodin are always an option.</li>`;
+    : `<li class="empty">Everything's closed right now. College Green and Rodin are always an option.</li>`;
 
   const rated = spots.filter((s) => s.favorites).sort((a, b) => b.favorites.named - a.favorites.named || byRank(a, b));
   const n = campus.survey?.responses || 1;
@@ -236,7 +277,7 @@ function renderDiscover() {
       ${scoreBubble(s)}
     </article>`).join("") + `
     <article class="voice cta">
-      <div class="avatar">✍️</div>
+      <div class="avatar">${icon("pen-line")}</div>
       <div class="voice-body"><p><b>Your review could be here.</b></p><p class="muted small">Know a spot we're missing, or have a take on one we've got?</p></div>
       <a class="btn btn-primary btn-sm" href="${escapeHtml(CONFIG.suggestSpotUrl)}" target="_blank" rel="noopener">Share it</a>
     </article>`;
@@ -244,14 +285,14 @@ function renderDiscover() {
 
 function renderRankings() {
   const list = state.list ? LISTS.find((l) => l.id === state.list) : null;
-  $("#rankTitle").textContent = list ? `${list.emoji} ${list.title}` : "Rankings";
+  $("#rankTitle").innerHTML = list ? `${icon(list.icon)} ${escapeHtml(list.title)}` : "Rankings";
   $("#rankSub").textContent = list ? "A featured list, ranked by score." : "Every study spot, scored out of 10.";
   $("#listBack").hidden = !list;
   const items = currentSpots();
   $("#resultCount").textContent = `${items.length} spot${items.length === 1 ? "" : "s"}`;
   $("#rankList").innerHTML = items.length
     ? items.map((s, i) => rowHtml(s, i + 1)).join("")
-    : `<li class="empty"><div class="empty-emoji">🔍</div><b>No spots match.</b><br>Try removing a filter, or <a href="${escapeHtml(CONFIG.suggestSpotUrl)}" target="_blank" rel="noopener">suggest a spot</a> we're missing.<br><button class="btn btn-ghost btn-sm" type="button" id="clearBtn">Clear filters</button></li>`;
+    : `<li class="empty"><div class="empty-emoji">${icon("search")}</div><b>No spots match.</b><br>Try removing a filter, or <a href="${escapeHtml(CONFIG.suggestSpotUrl)}" target="_blank" rel="noopener">suggest a spot</a> we're missing.<br><button class="btn btn-ghost btn-sm" type="button" id="clearBtn">Clear filters</button></li>`;
   $$(".chip").forEach((c) => c.classList.toggle("active", state.filters.has(c.dataset.filter)));
 }
 
@@ -259,7 +300,7 @@ function renderSaved() {
   const items = sortSpots(spots.filter((s) => state.favorites.has(s.id)));
   $("#savedList").innerHTML = items.length
     ? items.map((s, i) => rowHtml(s, i + 1)).join("")
-    : `<li class="empty"><div class="empty-emoji">🔖</div><b>Nothing saved yet.</b><br>Tap ＋ on any spot to save it here.</li>`;
+    : `<li class="empty"><div class="empty-emoji">${icon("bookmark")}</div><b>Nothing saved yet.</b><br>Tap the bookmark on any spot to save it here.</li>`;
 }
 
 function renderMap() {
@@ -309,7 +350,7 @@ function openDrawer(id, { pan = true } = {}) {
   const inLists = LISTS.filter((l) => listSpots(l).some((s) => s.id === spot.id));
   $("#drawerBody").innerHTML = `
     <div class="drawer-hero" style="--c:${t.color}">
-      ${spot.photo ? `<img src="${escapeHtml(spot.photo)}" alt="${escapeHtml(spot.name)}" />` : `<div class="hero-icon">${t.icon}</div>`}
+      ${spot.photo ? `<img src="${escapeHtml(spot.photo)}" alt="${escapeHtml(spot.name)}" />` : heroArt(spot.type)}
     </div>
     <div class="drawer-content">
       <div class="drawer-title">
@@ -322,16 +363,16 @@ function openDrawer(id, { pan = true } = {}) {
       </div>
       <div class="drawer-status">${statusHtml(spot)}</div>
       <div class="drawer-actions">
-        <a class="btn btn-primary" href="${directions}" target="_blank" rel="noopener">🧭 Directions</a>
-        <button class="btn btn-ghost" type="button" data-fav="${spot.id}">${fav ? "🔖 Saved" : "＋ Save"}</button>
-        <button class="btn btn-ghost" type="button" id="shareBtn">🔗 Share</button>
+        <a class="btn btn-primary" href="${directions}" target="_blank" rel="noopener">${icon("navigation")} Directions</a>
+        <button class="btn btn-ghost" type="button" data-fav="${spot.id}">${fav ? `${icon("bookmark-check")} Saved` : `${icon("bookmark")} Save`}</button>
+        <button class="btn btn-ghost" type="button" id="shareBtn">${icon("link")} Share</button>
       </div>
       <div class="facts">
         <div><span>Noise</span>${noiseMeter(spot.noise)}</div>
-        <div><span>Groups</span>${spot.group ? "👥 Good for groups" : "🧍 Better solo"}</div>
-        <div><span>Power</span>🔌 ${OUTLETS[spot.outlets]}</div>
-        <div><span>Food</span>${spot.food ? "☕ Food or coffee nearby" : "🥪 Bring snacks"}</div>
-        <div><span>Rooms</span>${spot.bookable ? "📅 Rooms you can book" : "First come, first served"}</div>
+        <div><span>Groups</span>${spot.group ? `${icon("users", "sm")} Good for groups` : `${icon("user", "sm")} Better solo`}</div>
+        <div><span>Power</span>${icon("plug", "sm")} ${OUTLETS[spot.outlets]}</div>
+        <div><span>Food</span>${spot.food ? `${icon("coffee", "sm")} Food or coffee nearby` : `${icon("utensils", "sm")} Bring snacks`}</div>
+        <div><span>Rooms</span>${spot.bookable ? `${icon("calendar-check", "sm")} Rooms you can book` : "First come, first served"}</div>
         <div><span>Hours today</span>${fmtRange(todaysHours(spot))}</div>
       </div>
       ${surveyLine(spot)}
@@ -339,11 +380,11 @@ function openDrawer(id, { pan = true } = {}) {
       ${(spot.quotes || []).map((q) => `<blockquote class="quote">“${escapeHtml(q.text)}”<cite>${escapeHtml(q.by)}</cite></blockquote>`).join("")}
       ${spot.tags?.length ? `<div class="tags">${spot.tags.map((x) => `<span class="tag">${escapeHtml(x)}</span>`).join("")}</div>` : ""}
       ${spot.tips?.length ? `<h4>Insider tips</h4><ul class="tips">${spot.tips.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : ""}
-      ${inLists.length ? `<h4>On these lists</h4><div class="tags">${inLists.map((l) => `<button class="tag tag-link" type="button" data-list="${l.id}">${l.emoji} ${escapeHtml(l.title)}</button>`).join("")}</div>` : ""}
+      ${inLists.length ? `<h4>On these lists</h4><div class="tags">${inLists.map((l) => `<button class="tag tag-link" type="button" data-list="${l.id}">${icon(l.icon, "sm")} ${escapeHtml(l.title)}</button>`).join("")}</div>` : ""}
       <h4>Typical hours</h4>
       ${hoursTable(spot)}
       <p class="muted small">Hours change during breaks and finals.${spot.link ? ` Check the <a href="${escapeHtml(spot.link)}" target="_blank" rel="noopener">official site</a> before you go.` : ""}</p>
-      ${CONFIG.reviewFormUrl ? `<a class="btn btn-ghost" href="${escapeHtml(CONFIG.reviewFormUrl)}" target="_blank" rel="noopener">✍️ Rate this spot</a>` : ""}
+      ${CONFIG.reviewFormUrl ? `<a class="btn btn-ghost" href="${escapeHtml(CONFIG.reviewFormUrl)}" target="_blank" rel="noopener">${icon("pen-line")} Rate this spot</a>` : ""}
     </div>`;
   $("#drawer").classList.add("open");
   $("#drawer").setAttribute("aria-hidden", "false");
@@ -354,7 +395,7 @@ function openDrawer(id, { pan = true } = {}) {
   $("#shareBtn").onclick = async () => {
     try {
       if (navigator.share) await navigator.share({ title: spot.name, url: location.href });
-      else { await navigator.clipboard.writeText(location.href); $("#shareBtn").textContent = "✓ Link copied"; }
+      else { await navigator.clipboard.writeText(location.href); $("#shareBtn").innerHTML = `${icon("check")} Link copied`; }
     } catch (_) { /* cancelled */ }
   };
   renderMap();
@@ -427,13 +468,13 @@ if (window.NO_TILES) {
 }).addTo(map);
 for (const s of spots) {
   const t = TYPES[s.type] || TYPES.library;
-  const icon = L.divIcon({
+  const pinIcon = L.divIcon({
     className: "pin-wrap",
-    html: `<div class="pin" style="--c:${t.color}"><span>${score(s) == null ? t.icon : score(s).toFixed(1)}</span></div>`,
+    html: `<div class="pin" style="--c:${t.color}"><span>${score(s) == null ? icon(t.icon, "pin-ic") : score(s).toFixed(1)}</span></div>`,
     iconSize: [44, 30],
     iconAnchor: [22, 36],
   });
-  const m = L.marker([s.lat, s.lng], { icon, title: s.name, riseOnHover: true });
+  const m = L.marker([s.lat, s.lng], { icon: pinIcon, title: s.name, riseOnHover: true });
   // A building name label sits under every pin, so people can see what's where
   m.bindTooltip(escapeHtml(s.short || s.name), { permanent: true, direction: "bottom", offset: [0, 2], className: "pin-label" });
   m.on("click", () => openDrawer(s.id));
@@ -558,8 +599,11 @@ $("#pickGo").addEventListener("click", () => {
 for (const id of ["#suggestBtn", "#suggestBtnMobile"]) {
   if (CONFIG.suggestSpotUrl) $(id).href = CONFIG.suggestSpotUrl; else $(id).hidden = true;
 }
-if (CONFIG.reviewFormUrl) $("#reviewCta").innerHTML = `<a class="btn btn-primary" href="${escapeHtml(CONFIG.reviewFormUrl)}" target="_blank" rel="noopener">✍️ Rate a study spot</a>`;
+if (CONFIG.reviewFormUrl) $("#reviewCta").innerHTML = `<a class="btn btn-primary" href="${escapeHtml(CONFIG.reviewFormUrl)}" target="_blank" rel="noopener">${icon("pen-line")} Rate a study spot</a>`;
 window.addEventListener("resize", refreshMap);
+
+// ---- Swap icon placeholders in the page for real icons ----
+$$("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
 
 // ---- Start -------------------------------------------------------------------------
 document.title = `Study Spots@${campus.short}: find your perfect place to study`;

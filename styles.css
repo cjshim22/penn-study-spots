@@ -309,3 +309,50 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .leaflet-tooltip.pin-label { background: rgba(255,255,255,.92); border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.2); color: var(--navy); font: 600 11.5px Inter, sans-serif; padding: 2px 7px; border-radius: 6px; display: none; white-space: nowrap; }
 .leaflet-tooltip.pin-label::before { display: none; }
 .show-labels .leaflet-tooltip.pin-label { display: block; }
+
+/* ================= Icons & cover art (no emojis) ================= */
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.ic.sm { width: 15px; height: 15px; vertical-align: -2px; }
+.btn .ic, .qchip .ic { width: 16px; height: 16px; vertical-align: -3px; }
+.qchip { display: inline-flex; align-items: center; gap: 6px; }
+.ni { display: grid; place-items: center; }
+.ni .ic { width: 19px; height: 19px; }
+.icon-btn .ic { width: 18px; height: 18px; }
+.mobile-head .icon-btn { color: #fff; }
+.drawer-close { color: var(--navy); }
+.tabbar button span { filter: none !important; opacity: 1 !important; display: grid; place-items: center; }
+.tabbar button span .ic { width: 22px; height: 22px; }
+.tabbar .tab-pick span { color: #fff; }
+.tabbar .tab-pick span .ic { width: 22px; height: 22px; }
+.type-line .ic { color: var(--c); }
+.save { display: grid; place-items: center; }
+.save .ic { width: 19px; height: 19px; }
+.save.on { color: var(--red); }
+.avatar .ic { width: 20px; height: 20px; }
+.empty-emoji { color: var(--navy); opacity: .5; }
+.empty-emoji .ic { width: 34px; height: 34px; }
+.survey-line .ic { color: var(--red); margin-right: 2px; }
+.facts .ic { color: var(--navy); margin-right: 2px; }
+.rank-top h1 .ic { width: 26px; height: 26px; color: var(--red); vertical-align: -3px; }
+.tag-link .ic { color: var(--red); }
+.pin .pin-ic { width: 16px; height: 16px; color: #fff; display: block; }
+
+/* Featured list covers: brand gradient, fine diagonal texture, large line icon */
+.feature { background:
+  repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 1px, transparent 1px 9px),
+  linear-gradient(155deg, var(--b), var(--a) 70%); }
+.feature::after { display: none; }
+.feature-art { position: absolute; right: -18px; top: -14px; color: rgba(255,255,255,.10); }
+.feature-art .ic { width: 132px; height: 132px; stroke-width: 1.2; }
+.feature-icon { position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.16); display: grid; place-items: center; color: #fff; }
+.feature-icon .ic { width: 22px; height: 22px; }
+
+/* Spot header illustration */
+.drawer-hero { background:
+  radial-gradient(circle at 75% 15%, rgba(255,255,255,.18), transparent 45%),
+  linear-gradient(160deg, var(--c), #000d26 140%); position: relative; }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-art .f1 { fill: rgba(255,255,255,.30); }
+.hero-art .f2 { fill: rgba(255,255,255,.16); }
+.hero-art .f3 { fill: rgba(255,255,255,.45); }
+.hero-art .stroke { fill: none; stroke: rgba(255,255,255,.45); stroke-width: 2.5; stroke-linecap: round; }
