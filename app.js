@@ -42,6 +42,9 @@ const campus = window.CAMPUSES[urlCampus] || window.CAMPUSES[CONFIG.defaultCampu
 const spots = campus?.spots || [];
 const TZ = campus?.timezone || "America/New_York";
 
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem(`ssp-favorites-${campus?.id}`) || "[]"); } catch (_) { return []; }
+}
 // ---- State ------------------------------------------------------------------
 const state = {
   view: "discover",
@@ -51,7 +54,7 @@ const state = {
   sort: "score",
   list: null,            // a featured list id when one is open
   userLoc: null,
-  favorites: new Set(JSON.parse(localStorage.getItem(`ssp-favorites-${campus?.id}`) || "[]")),
+  favorites: new Set(loadSaved()),
   selected: null,
 };
 const markers = {};
@@ -60,7 +63,9 @@ const markers = {};
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const score = (s) => Math.round(s.rating * 20) / 10; // 1–5 stars → score out of 10
+const score = (s) => (s.rating == null ? null : Math.round(s.rating * 20) / 10); // 1–5 stars → score out of 10
+// Ranking order: rated spots by score, then unrated spots by how many survey students named them, then A–Z
+const byRank = (a, b) => (score(b) ?? -1) - (score(a) ?? -1) || (b.favorites?.named || 0) - (a.favorites?.named || 0) || a.name.localeCompare(b.name);
 const hasTag = (s, re) => (s.tags || []).some((t) => re.test(t));
 const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
@@ -111,8 +116,14 @@ function statusHtml(spot) {
 }
 function scoreBubble(spot, big = false) {
   const v = score(spot);
-  const tier = v >= 8.5 ? "hi" : v >= 7 ? "mid" : "lo";
+  if (v == null) return `<span class="score new ${big ? "big" : ""}" title="Not rated yet">New</span>`;
+  const tier = v >= 7.5 ? "hi" : v >= 5.5 ? "mid" : "lo";
   return `<span class="score ${tier} ${big ? "big" : ""}" title="Score ${v.toFixed(1)} out of 10">${v.toFixed(1)}</span>`;
+}
+function surveyLine(spot) {
+  const f = spot.favorites, n = campus.survey?.responses;
+  if (!f || !n) return "";
+  return `<p class="survey-line">📋 In the ${escapeHtml(campus.survey.when)} survey, <b>${f.named} of ${n}</b> students named this one of their favorite study spots${f.first ? `, and <b>${f.first}</b> picked it as #1` : ""}.</p>`;
 }
 function noiseMeter(n) {
   let bars = "";
@@ -130,7 +141,7 @@ function walkMins(spot) {
   return Math.max(1, Math.round((distanceKm(state.userLoc, [spot.lat, spot.lng]) / 5) * 60));
 }
 function listSpots(list) {
-  return spots.filter(list.rule).sort((a, b) => b.rating - a.rating).slice(0, list.max);
+  return spots.filter(list.rule).sort(byRank).slice(0, list.max);
 }
 
 // ---- Filtering & sorting ------------------------------------------------------
@@ -151,8 +162,8 @@ function matches(spot) {
 }
 function sortSpots(arr) {
   arr = [...arr];
-  if (state.sort === "score") arr.sort((a, b) => b.rating - a.rating || b.votes - a.votes);
-  if (state.sort === "quiet") arr.sort((a, b) => a.noise - b.noise || b.rating - a.rating);
+  if (state.sort === "score") arr.sort(byRank);
+  if (state.sort === "quiet") arr.sort((a, b) => a.noise - b.noise || byRank(a, b));
   if (state.sort === "name") arr.sort((a, b) => a.name.localeCompare(b.name));
   if (state.sort === "near" && state.userLoc) arr.sort((a, b) => walkMins(a) - walkMins(b));
   return arr;
@@ -195,11 +206,23 @@ function renderDiscover() {
     </button>`;
   }).join("");
 
-  const open = spots.filter((s) => openStatus(s).open).sort((a, b) => b.rating - a.rating);
+  const open = spots.filter((s) => openStatus(s).open).sort(byRank);
   $("#openCount").textContent = `${open.length} of ${spots.length}`;
   $("#openNow").innerHTML = open.length
     ? open.slice(0, 5).map((s, i) => rowHtml(s, i + 1)).join("") + (open.length > 5 ? `<li class="more"><button class="see-all" type="button" data-quick="open">See all ${open.length} open spots →</button></li>` : "")
     : `<li class="empty">Everything's closed right now. 😴 College Green and Rodin are always an option.</li>`;
+
+  const rated = spots.filter((s) => s.favorites).sort((a, b) => b.favorites.named - a.favorites.named || byRank(a, b));
+  const n = campus.survey?.responses || 1;
+  $("#surveyBox").innerHTML = rated.length ? `
+    <p class="muted small">${n} Penn students answered the ${escapeHtml(campus.survey?.when || "")} survey. Bars show how many named each spot as a favorite; the number is its average rating.</p>
+    ${rated.map((s) => `
+      <button class="bar-row" type="button" data-open="${s.id}">
+        <span class="bar-name">${escapeHtml(s.name)}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${(s.favorites.named / n) * 100}%"></span></span>
+        <span class="bar-count">${s.favorites.named}/${n}</span>
+        ${scoreBubble(s)}
+      </button>`).join("")}` : "";
 
   const quotes = spots.flatMap((s) => (s.quotes || []).map((q) => ({ s, q })));
   $("#voices").innerHTML = quotes.map(({ s, q }) => `
@@ -295,7 +318,7 @@ function openDrawer(id, { pan = true } = {}) {
           <h2>${escapeHtml(spot.name)}</h2>
           <p class="muted">${escapeHtml(spot.building)}</p>
         </div>
-        <div class="score-wrap">${scoreBubble(spot, true)}<small>${spot.votes} rating${spot.votes === 1 ? "" : "s"}</small></div>
+        <div class="score-wrap">${scoreBubble(spot, true)}<small>${spot.votes ? `${spot.votes} survey ratings` : spot.votes === null ? "from the original map" : "not rated yet"}</small></div>
       </div>
       <div class="drawer-status">${statusHtml(spot)}</div>
       <div class="drawer-actions">
@@ -311,6 +334,7 @@ function openDrawer(id, { pan = true } = {}) {
         <div><span>Rooms</span>${spot.bookable ? "📅 Rooms you can book" : "First come, first served"}</div>
         <div><span>Hours today</span>${fmtRange(todaysHours(spot))}</div>
       </div>
+      ${surveyLine(spot)}
       <p>${escapeHtml(spot.about)}</p>
       ${(spot.quotes || []).map((q) => `<blockquote class="quote">“${escapeHtml(q.text)}”<cite>${escapeHtml(q.by)}</cite></blockquote>`).join("")}
       ${spot.tags?.length ? `<div class="tags">${spot.tags.map((x) => `<span class="tag">${escapeHtml(x)}</span>`).join("")}</div>` : ""}
@@ -349,7 +373,7 @@ function closeDrawer() {
 }
 function toggleFavorite(id) {
   state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
-  localStorage.setItem(`ssp-favorites-${campus.id}`, JSON.stringify([...state.favorites]));
+  try { localStorage.setItem(`ssp-favorites-${campus.id}`, JSON.stringify([...state.favorites])); } catch (_) { /* private mode */ }
   render();
   if (state.selected === id) openDrawer(id, { pan: false });
 }
@@ -393,7 +417,10 @@ function toast(msg) {
 // ---- Map -----------------------------------------------------------------------
 const map = L.map("map", { zoomControl: false }).setView(campus.center, campus.zoom || 16);
 L.control.zoom({ position: "topright" }).addTo(map);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+if (window.NO_TILES) {
+  document.body.classList.add("no-tiles");
+  $(".map-pane").insertAdjacentHTML("beforeend", `<div class="map-note">Preview mode: the street map loads on the live website. Pins are in their real locations.</div>`);
+} else L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
   subdomains: "abcd",
   maxZoom: 20,
@@ -402,7 +429,7 @@ for (const s of spots) {
   const t = TYPES[s.type] || TYPES.library;
   const icon = L.divIcon({
     className: "pin-wrap",
-    html: `<div class="pin" style="--c:${t.color}"><span>${score(s).toFixed(1)}</span></div>`,
+    html: `<div class="pin" style="--c:${t.color}"><span>${score(s) == null ? t.icon : score(s).toFixed(1)}</span></div>`,
     iconSize: [44, 30],
     iconAnchor: [22, 36],
   });
@@ -436,7 +463,7 @@ $("#legend").innerHTML = Object.values(TYPES).map((t) => `<span><i style="backgr
 function pickMatches(form) {
   const who = form.who.value, noise = form.noise.value;
   return spots.map((s) => {
-    let pts = s.rating * 2;
+    let pts = (s.rating ?? 3.5) * 2;
     if (who === "group") pts += s.group ? 4 : -6; else pts += s.group ? 0 : 1;
     if (noise === "silent") pts += (3 - s.noise) * 2.5;
     if (noise === "some") pts += 3 - Math.abs(3 - s.noise) * 1.5;
@@ -479,6 +506,8 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#clearBtn")) return clearFilters();
   const row = e.target.closest(".row, .voice[data-id]");
   if (row && !e.target.closest("a")) return openDrawer(row.dataset.id);
+  const bar = e.target.closest("[data-open]");
+  if (bar) return openDrawer(bar.dataset.open);
   if (e.target.closest(".pick-open")) { $("#pickResults").innerHTML = ""; return $("#pickModal").showModal(); }
   if (e.target.closest(".about-open")) return $("#aboutModal").showModal();
 });
