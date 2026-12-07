@@ -1,0 +1,47 @@
+name: Suggest a study spot
+description: Tell us about a study spot that's missing or has wrong info
+title: "Spot suggestion: "
+labels: ["spot suggestion"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Spot name
+      placeholder: e.g. Weigle Information Commons
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Building or address
+      placeholder: e.g. Van Pelt Library, ground floor
+    validations:
+      required: true
+  - type: input
+    id: campus
+    attributes:
+      label: Campus or city
+      value: Penn
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Your rating
+      options: ["5 - love it", "4", "3", "2", "1 - avoid"]
+  - type: dropdown
+    id: noise
+    attributes:
+      label: How loud is it?
+      options: ["Silent", "Quiet", "Soft chatter", "Lively", "Loud"]
+  - type: checkboxes
+    id: features
+    attributes:
+      label: What does it have?
+      options:
+        - label: Good for groups
+        - label: Plenty of outlets
+        - label: Food or coffee nearby
+        - label: Rooms you can book
+  - type: textarea
+    id: why
+    attributes:
+      label: Why do you like it? (we may quote you)

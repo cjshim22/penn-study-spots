@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2a5b" />
+  <title>Study Spots@Penn: find your perfect place to study</title>
+  <meta name="description" content="Ranked lists, scores and a live map of the best study spots at the University of Pennsylvania." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app" id="app" data-view="discover">
+
+  <!-- Sidebar on desktop, hidden on phones -->
+  <aside class="sidebar">
+    <a class="brand" href="#" data-go="discover"><span class="brand-mark">S</span><span class="brand-text">Study Spots<span class="at">@</span>Penn</span></a>
+    <nav class="side-nav">
+      <button data-go="discover" type="button"><span class="ni">🏠</span>Discover</button>
+      <button data-go="rankings" type="button"><span class="ni">🏆</span>Rankings</button>
+      <button data-go="saved" type="button"><span class="ni">🔖</span>Saved</button>
+      <button class="pick-open" type="button"><span class="ni">✨</span>Pick for me</button>
+      <a id="suggestBtn" href="#" target="_blank" rel="noopener"><span class="ni">➕</span>Suggest a spot</a>
+      <button class="about-open" type="button"><span class="ni">ℹ️</span>About</button>
+    </nav>
+    <p class="side-foot">A student-made guide to studying at Penn. Not an official University site.</p>
+  </aside>
+
+  <!-- Phone header -->
+  <header class="mobile-head">
+    <a class="brand" href="#" data-go="discover"><span class="brand-text">Study Spots<span class="at">@</span>Penn</span></a>
+    <div class="head-actions">
+      <a class="icon-btn" id="suggestBtnMobile" href="#" target="_blank" rel="noopener" aria-label="Suggest a spot">➕</a>
+      <button class="icon-btn about-open" type="button" aria-label="About">ℹ️</button>
+    </div>
+  </header>
+
+  <!-- Main column: one view at a time -->
+  <main class="main" id="main">
+
+    <!-- DISCOVER -->
+    <section class="view view-discover" data-view="discover">
+      <div class="hello">
+        <h1 id="greeting">Where are you studying today?</h1>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>
+        <input class="search-input" type="search" placeholder="Search a spot, building or vibe" autocomplete="off" />
+      </div>
+      <div class="quick">
+        <button class="qchip" data-quick="open" type="button">🟢 Open now</button>
+        <button class="qchip" data-quick="quiet" type="button">🤫 Quiet</button>
+        <button class="qchip" data-quick="group" type="button">👥 Groups</button>
+        <button class="qchip" data-quick="near" type="button">📍 Near me</button>
+      </div>
+
+      <div class="section-head"><h2>Featured lists</h2><button class="see-all" data-go="rankings" type="button">See all</button></div>
+      <div class="carousel" id="featured"></div>
+
+      <div class="section-head"><h2>Open right now</h2><span class="muted small" id="openCount"></span></div>
+      <ol class="rank-list compact" id="openNow"></ol>
+
+      <div class="section-head"><h2>Student voices</h2></div>
+      <div id="voices"></div>
+    </section>
+
+    <!-- RANKINGS -->
+    <section class="view view-rankings" data-view="rankings">
+      <div class="rank-top">
+        <button class="back" id="listBack" type="button" hidden>← All spots</button>
+        <h1 id="rankTitle">Rankings</h1>
+        <p class="muted" id="rankSub">Every study spot, scored out of 10.</p>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>
+        <input class="search-input" type="search" placeholder="Search a spot, building or vibe" autocomplete="off" />
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip" data-filter="open" type="button">Open now</button>
+        <button class="chip" data-filter="quiet" type="button">Quiet</button>
+        <button class="chip" data-filter="group" type="button">Groups</button>
+        <button class="chip" data-filter="outlets" type="button">Outlets</button>
+        <button class="chip" data-filter="food" type="button">Food</button>
+        <button class="chip" data-filter="bookable" type="button">Bookable</button>
+      </div>
+      <div class="selects">
+        <label class="pill-select">
+          <select id="typeSelect" aria-label="Type of spot">
+            <option value="all">All types</option>
+            <option value="library">Libraries</option>
+            <option value="academic">Academic buildings</option>
+            <option value="student-center">Student spaces</option>
+            <option value="cafe">Cafés</option>
+            <option value="outdoor">Outdoors</option>
+          </select>
+        </label>
+        <label class="pill-select">
+          <select id="sortSelect" aria-label="Sort by">
+            <option value="score">Sort: Score</option>
+            <option value="quiet">Sort: Quietest</option>
+            <option value="near">Sort: Nearest</option>
+            <option value="name">Sort: A to Z</option>
+          </select>
+        </label>
+        <span class="muted small" id="resultCount" aria-live="polite"></span>
+      </div>
+      <ol class="rank-list" id="rankList"></ol>
+    </section>
+
+    <!-- SAVED -->
+    <section class="view view-saved" data-view="saved">
+      <div class="rank-top"><h1>Saved</h1><p class="muted">Spots you've bookmarked, saved in this browser.</p></div>
+      <ol class="rank-list" id="savedList"></ol>
+    </section>
+  </main>
+
+  <!-- Map: right side on desktop, its own tab on phones -->
+  <section class="map-pane" aria-label="Map">
+    <div id="map"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <!-- Phone bottom tabs -->
+  <nav class="tabbar" aria-label="Main">
+    <button data-go="discover" type="button"><span>🏠</span>Discover</button>
+    <button data-go="rankings" type="button"><span>🏆</span>Rankings</button>
+    <button class="tab-pick pick-open" type="button" aria-label="Pick a spot for me"><span>✨</span></button>
+    <button data-go="map" type="button"><span>🗺️</span>Map</button>
+    <button data-go="saved" type="button"><span>🔖</span>Saved</button>
+  </nav>
+</div>
+
+<!-- Spot details -->
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Spot details">
+  <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close">✕</button>
+  <div id="drawerBody"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<!-- Pick for me -->
+<dialog class="modal" id="pickModal">
+  <form method="dialog" id="pickForm">
+    <h2>Pick a spot for me</h2>
+    <p class="muted">Three quick questions and we'll match you with spots that are open right now.</p>
+    <fieldset>
+      <legend>Who's studying?</legend>
+      <label class="opt"><input type="radio" name="who" value="solo" checked /> Just me</label>
+      <label class="opt"><input type="radio" name="who" value="group" /> A group</label>
+    </fieldset>
+    <fieldset>
+      <legend>How quiet do you need it?</legend>
+      <label class="opt"><input type="radio" name="noise" value="silent" checked /> Silent</label>
+      <label class="opt"><input type="radio" name="noise" value="some" /> A little chatter</label>
+      <label class="opt"><input type="radio" name="noise" value="lively" /> I like a buzz</label>
+    </fieldset>
+    <fieldset>
+      <legend>Anything else?</legend>
+      <label class="opt"><input type="checkbox" name="outlets" /> I need to charge</label>
+      <label class="opt"><input type="checkbox" name="food" /> Coffee or food</label>
+      <label class="opt"><input type="checkbox" name="pretty" /> Somewhere beautiful</label>
+    </fieldset>
+    <div id="pickResults" class="pick-results"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel" type="submit">Close</button>
+      <button class="btn btn-primary" id="pickGo" type="button">Show my matches</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- About -->
+<dialog class="modal" id="aboutModal">
+  <form method="dialog">
+    <h2>About Study Spots@Penn</h2>
+    <p>This started as a DSGN 0020 final project by Chris Shim. Penn students were surveyed about their favorite places to study, rated each spot, and explained why: noise level, room for groups, outlets and vibe. Those answers became this guide.</p>
+    <p><b>Scores</b> are out of 10 (a 1–5 star rating × 2). Spots marked <span class="badge badge-survey">Survey</span> were on the original student survey. The others start with placeholder scores that will be replaced as reviews come in.</p>
+    <p class="muted small">Hours are typical semester hours and change during breaks and finals. Check the official link on each spot before you go.</p>
+    <p id="reviewCta"></p>
+    <div class="modal-actions"><button class="btn btn-primary" value="close" type="submit">Got it</button></div>
+  </form>
+</dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/campuses.js"></script>
+<script src="data/penn.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
