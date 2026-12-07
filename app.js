@@ -4,12 +4,12 @@
 // ---- Settings you can change ------------------------------------------------
 const CONFIG = {
   // Paste your Google Form link here to show "Rate this spot" buttons. Leave "" to hide them.
-  reviewFormUrl: "",
+  reviewFormUrl: "https://forms.gle/5mP3ZhVRXwhtfjAw9",
   // Paste the "Publish to web" CSV link of the form's response sheet here, and ratings update by themselves.
   // See FORM-SETUP.md for the steps.
   responsesCsvUrl: "",
   // Link to the short feedback form (see FORM-SETUP.md, part 2). Until it's set, feedback opens a GitHub issue.
-  feedbackFormUrl: "",
+  feedbackFormUrl: "https://forms.gle/F76mPNqXTLmPycCFA",
   // Photos: put a photo named after the spot's id in assets/photos/ (e.g. assets/photos/van-pelt.jpg)
   photoFolder: "assets/photos/",
   // Where "Suggest a spot" goes. A Google Form link works great here too.
