@@ -104,7 +104,6 @@ registerCampus({
   },
   {
     id: "houston-hall",
-    commonsPhoto: "Houston_Hall,_University_of_Pennsylvania,_Philadelphia,_PA.jpg",
     name: "Houston Hall",
     short: "Houston Hall",
     building: "3417 Spruce St",
