@@ -4,6 +4,8 @@ Students fill out a Google Form. The answers land in a Google Sheet, and the web
 
 ## 1. Make the form
 
+**Shortcut:** `tools/create-forms.gs` builds this form and the feedback form for you. Paste it into script.google.com and click Run (steps at the top of the file). Then skip to step 3.
+
 Create a new Google Form (forms.google.com) called **"Rate a Penn study spot"** with these questions. Keep the question wording close to this, because the website finds each answer by its wording.
 
 | # | Question | Type | Options |
