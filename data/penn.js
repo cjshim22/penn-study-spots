@@ -120,7 +120,7 @@ registerCampus({
   {
     id: "rodin",
     survey: true,
-    name: "Rodin College House Rooftop Lounge",
+    name: "Rodin College House",
     short: "Rodin",
     building: "3901 Locust Walk",
     type: "student-center",
@@ -129,11 +129,41 @@ registerCampus({
     favorites: { named: 1, first: 0 },
     rating: 4.4, votes: null, // 4.4 comes from the original My Maps pin
     hours: { sun: [0, 24], mon: [0, 24], tue: [0, 24], wed: [0, 24], thu: [0, 24], fri: [0, 24], sat: [0, 24] },
-    tags: ["Rooftop", "Views", "Spacious"],
-    about: "The top-floor lounge of the Rodin high-rise, with floor-to-ceiling windows over West Philly. Access is for residents and their guests.",
+    tags: ["High rise", "Rooftop", "Views", "Spacious"],
+    about: "One of Penn's three high-rise college houses. Its top-floor lounge has floor-to-ceiling windows over West Philly, and the building has a computer lab. Access is for residents and their guests.",
     tips: ["Go at sunset for the view.", "Ask a Rodin friend to swipe you in."],
     quotes: [{ text: "I love to study in Rodin's rooftop lounge. It's so spacious and is a refreshing change of scenery.", by: "E.L." }],
     link: "https://rodin.house.upenn.edu/"
+  },
+  {
+    id: "harnwell",
+    name: "Harnwell College House",
+    short: "Harnwell",
+    building: "3820 Locust Walk",
+    type: "student-center",
+    lat: 39.952301, lng: -75.200203,
+    noise: 2, group: true, outlets: 2, food: false, bookable: false,
+    rating: null, votes: 0,
+    hours: { sun: [0, 24], mon: [0, 24], tue: [0, 24], wed: [0, 24], thu: [0, 24], fri: [0, 24], sat: [0, 24] },
+    tags: ["High rise", "Views", "Residents"],
+    about: "One of Penn's three high-rise college houses, right on Locust Walk, with lounges and study spaces on its upper floors. Access is for residents and their guests.",
+    tips: ["Upper-floor lounges have the best views and the fewest people."],
+    link: "https://collegehouses.upenn.edu/"
+  },
+  {
+    id: "harrison",
+    name: "Harrison College House",
+    short: "Harrison",
+    building: "3910 Irving St",
+    type: "student-center",
+    lat: 39.9519, lng: -75.201103,
+    noise: 2, group: true, outlets: 2, food: false, bookable: false,
+    rating: null, votes: 0,
+    hours: { sun: [0, 24], mon: [0, 24], tue: [0, 24], wed: [0, 24], thu: [0, 24], fri: [0, 24], sat: [0, 24] },
+    tags: ["High rise", "Views", "Residents"],
+    about: "One of Penn's three high-rise college houses, with lounges and study spaces on its upper floors. Access is for residents and their guests.",
+    tips: ["Ask a friend who lives there to swipe you in."],
+    link: "https://collegehouses.upenn.edu/"
   },
   {
     id: "steinberg-dietrich",

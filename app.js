@@ -26,6 +26,7 @@ const LISTS = [
   { id: "gems",    title: "Hidden gems",             icon: "gem", colors: ["#0a3477", "#5b8fd6"], max: 5, rule: (s) => hasTag(s, /hidden gem|cozy|calm|small|peaceful/i) },
   { id: "late",    title: "Open late tonight",       icon: "moon", colors: ["#000e2e", "#011f5b"], max: 5, rule: (s) => { const h = todaysHours(s); return h && h[1] >= 23.5; } },
   { id: "charge",  title: "Charge up",               icon: "plug", colors: ["#990000", "#e04848"], max: 5, rule: (s) => s.outlets >= 3 },
+  { id: "highrises", title: "The high rises",        icon: "landmark", colors: ["#011f5b", "#5b8fd6"], max: 5, rule: (s) => hasTag(s, /high rise/i) },
   { id: "survey",  title: "The original survey map", icon: "clipboard-list", colors: ["#990000", "#011f5b"], max: 10, rule: (s) => s.survey },
 ];
 
