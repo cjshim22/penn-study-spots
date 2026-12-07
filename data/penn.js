@@ -27,6 +27,8 @@
     about     one or two sentences
     tips      insider tips (list)
     link      official website (optional)
+    commonsPhoto  (optional) file name of a free photo on Wikimedia Commons, shown until you add your own.
+                  Your own photo goes in assets/photos/<id>.jpg and always shows on top.
     survey    true if this spot was on the original Study Spots@Penn survey map
     quotes    real student quotes from the survey: [{ text: "...", by: "E.L." }] (initials only, to keep people anonymous)
 
@@ -48,6 +50,7 @@ registerCampus({
   spots: [
   {
     id: "van-pelt",
+    commonsPhoto: "Van_Pelt_Library_-_UPenn_(53590176501).jpg",
     survey: true,
     name: "Van Pelt Library",
     short: "Van Pelt",
@@ -65,6 +68,7 @@ registerCampus({
   },
   {
     id: "fisher-fine-arts",
+    commonsPhoto: "Fisher_Fine_Arts_Library_-_UPenn_(53590493459).jpg",
     survey: true,
     name: "Fisher Fine Arts Library",
     short: "Fisher",
@@ -82,6 +86,7 @@ registerCampus({
   },
   {
     id: "huntsman",
+    commonsPhoto: "Huntsman_Hall_at_the_University_of_Pennsylvania.jpg",
     survey: true,
     name: "Huntsman Hall",
     short: "Huntsman",
@@ -99,6 +104,7 @@ registerCampus({
   },
   {
     id: "houston-hall",
+    commonsPhoto: "Houston_Hall,_University_of_Pennsylvania,_Philadelphia,_PA.jpg",
     name: "Houston Hall",
     short: "Houston Hall",
     building: "3417 Spruce St",
@@ -149,6 +155,7 @@ registerCampus({
   },
   {
     id: "pcpse",
+    commonsPhoto: "Perelman_Center_for_Political_Science_and_Economics_-_UPenn_(53590175871).jpg",
     name: "Perelman Center (PCPSE)",
     short: "PCPSE",
     building: "133 S 36th St",
@@ -271,6 +278,7 @@ registerCampus({
   },
   {
     id: "kelly-writers-house",
+    commonsPhoto: "Kelly_Writers_House.jpg",
     name: "Kelly Writers House",
     short: "Writers House",
     building: "3805 Locust Walk",
@@ -301,6 +309,7 @@ registerCampus({
   },
   {
     id: "penn-museum",
+    commonsPhoto: "Penn_Museum's_Warden_Garden_and_Main_Entrance,_Summer_2012.jpg",
     name: "Penn Museum Courtyard",
     short: "Penn Museum",
     building: "3260 South St",

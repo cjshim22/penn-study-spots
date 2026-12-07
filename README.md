@@ -34,6 +34,12 @@ No build step and no API keys: it's plain HTML, CSS and JavaScript. Map tiles co
 
 Visitors can suggest spots with the **Suggest a spot** button, which opens a GitHub issue form. You can point that button at a Google Form instead by changing `suggestSpotUrl` at the top of `app.js`.
 
+## Photos
+Drop a photo into `assets/photos/` named after the spot's id (e.g. `assets/photos/van-pelt.jpg`) and it appears automatically. Until then, some spots show a free photo from Wikimedia Commons (`commonsPhoto` in `data/penn.js`), and the rest show a drawing.
+
+## Live ratings from a Google Form
+See [FORM-SETUP.md](FORM-SETUP.md). Once the form's answers are published as a CSV and the link is pasted into `app.js`, scores, noise levels and quotes update by themselves.
+
 ## Add a new campus or city
 1. Copy `data/penn.js` to e.g. `data/columbia.js`.
 2. Change `id`, `name`, `short`, `city`, `timezone`, `center` and the spots.

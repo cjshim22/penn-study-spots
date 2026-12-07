@@ -3,8 +3,13 @@
 
 // ---- Settings you can change ------------------------------------------------
 const CONFIG = {
-  // Paste a Google Form link here to show "Rate this spot" buttons. Leave "" to hide them.
+  // Paste your Google Form link here to show "Rate this spot" buttons. Leave "" to hide them.
   reviewFormUrl: "",
+  // Paste the "Publish to web" CSV link of the form's response sheet here, and ratings update by themselves.
+  // See FORM-SETUP.md for the steps.
+  responsesCsvUrl: "",
+  // Photos: put a photo named after the spot's id in assets/photos/ (e.g. assets/photos/van-pelt.jpg)
+  photoFolder: "assets/photos/",
   // Where "Suggest a spot" goes. A Google Form link works great here too.
   suggestSpotUrl: "https://github.com/cjshim22/penn-study-spots/issues/new?template=suggest-a-spot.yml",
   defaultCampus: "penn",
@@ -209,6 +214,22 @@ const HERO = {
     ${[[130, 92, 30], [190, 80, 38], [300, 96, 28], [350, 106, 20]].map(([x, y, r]) => `<rect x="${x - 3}" y="${y}" width="6" height="${150 - y}" class="f1"/><circle cx="${x}" cy="${y}" r="${r}" class="f1"/>`).join("")}
     <rect x="232" y="136" width="46" height="5" class="f3"/><rect x="236" y="141" width="3" height="10" class="f3"/><rect x="271" y="141" width="3" height="10" class="f3"/>`,
 };
+// A spot's photo sits on top of its icon or drawing. If the photo file doesn't exist yet,
+// the browser shows nothing and the drawing underneath stays visible.
+function commonsUrl(file, width) {
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${width}`;
+}
+function photoTag(spot, alt = "", width = 1280) {
+  if (window.NO_PHOTOS) return "";
+  const img = (src) => `<img class="photo" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.remove()" />`;
+  const own = spot.photo || (CONFIG.photoFolder ? `${CONFIG.photoFolder}${spot.id}.jpg` : "");
+  // Free Wikimedia photo underneath, your own photo on top (it wins whenever it exists)
+  return (spot.commonsPhoto ? img(commonsUrl(spot.commonsPhoto, width)) : "") + (own ? img(own) : "");
+}
+function photoCredit(spot) {
+  if (!spot.commonsPhoto || window.NO_PHOTOS) return "";
+  return `<a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(spot.commonsPhoto)}" target="_blank" rel="noopener">Photo: Wikimedia Commons</a>`;
+}
 function heroArt(type) {
   return `<svg class="hero-art" viewBox="0 0 440 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <rect x="0" y="158" width="440" height="22" class="f1"/>${HERO[type] || HERO.library}</svg>`;
@@ -221,6 +242,7 @@ function rowHtml(spot, rank) {
   const walk = walkMins(spot);
   return `
   <li class="row ${state.selected === spot.id ? "selected" : ""}" data-id="${spot.id}" tabindex="0">
+    <div class="thumb" style="--c:${t.color}">${icon(t.icon)}${photoTag(spot, "", 240)}</div>
     <div class="row-main">
       <h3>${rank ? `<span class="rank">${rank}.</span> ` : ""}${escapeHtml(spot.name)}</h3>
       <div class="row-sub type-line" style="--c:${t.color}">${icon(t.icon, "sm")} ${t.label} · ${NOISE[spot.noise]}${spot.group ? " · Groups" : ""}${spot.survey ? ' · <span class="badge badge-survey">Survey</span>' : ""}</div>
@@ -350,7 +372,7 @@ function openDrawer(id, { pan = true } = {}) {
   const inLists = LISTS.filter((l) => listSpots(l).some((s) => s.id === spot.id));
   $("#drawerBody").innerHTML = `
     <div class="drawer-hero" style="--c:${t.color}">
-      ${spot.photo ? `<img src="${escapeHtml(spot.photo)}" alt="${escapeHtml(spot.name)}" />` : heroArt(spot.type)}
+      ${heroArt(spot.type)}${photoTag(spot, spot.name)}${photoCredit(spot)}
     </div>
     <div class="drawer-content">
       <div class="drawer-title">
@@ -359,7 +381,7 @@ function openDrawer(id, { pan = true } = {}) {
           <h2>${escapeHtml(spot.name)}</h2>
           <p class="muted">${escapeHtml(spot.building)}</p>
         </div>
-        <div class="score-wrap">${scoreBubble(spot, true)}<small>${spot.votes ? `${spot.votes} survey ratings` : spot.votes === null ? "from the original map" : "not rated yet"}</small></div>
+        <div class="score-wrap">${scoreBubble(spot, true)}<small>${spot.liveVotes ? `${spot.votes} ratings` : spot.votes ? `${spot.votes} survey ratings` : spot.votes === null ? "from the original map" : "not rated yet"}</small></div>
       </div>
       <div class="drawer-status">${statusHtml(spot)}</div>
       <div class="drawer-actions">
@@ -610,4 +632,11 @@ document.title = `Study Spots@${campus.short}: find your perfect place to study`
 $$(".brand-text").forEach((b) => (b.innerHTML = `Study Spots<span class="at">@</span>${escapeHtml(campus.short)}`));
 render();
 if (location.hash.length > 1) openDrawer(decodeURIComponent(location.hash.slice(1)));
+// Pull in new ratings from the Google Form (if it's set up), then redraw
+loadLiveReviews(CONFIG.responsesCsvUrl, spots).then((n) => {
+  if (!n) return;
+  state.liveCount = n;
+  render();
+  if (state.selected) openDrawer(state.selected, { pan: false });
+});
 setInterval(() => { if (!state.selected) render(); }, 60 * 1000); // keep "Open now" fresh

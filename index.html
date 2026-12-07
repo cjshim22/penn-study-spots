@@ -27,7 +27,7 @@
       <a id="suggestBtn" href="#" target="_blank" rel="noopener"><span class="ni"><i data-icon="plus"></i></span>Suggest a spot</a>
       <button class="about-open" type="button"><span class="ni"><i data-icon="info"></i></span>About</button>
     </nav>
-    <p class="side-foot">A student-made guide to studying at Penn. Not an official University site.</p>
+    <p class="side-foot">A project that helps Penn students find the right place to study. Not an official University site.</p>
   </aside>
 
   <!-- Phone header -->
@@ -178,7 +178,8 @@
 <dialog class="modal" id="aboutModal">
   <form method="dialog">
     <h2>About Study Spots@Penn</h2>
-    <p>This started as a DSGN 0020 final project by Chris Shim. Penn students were surveyed about their favorite places to study, rated each spot, and explained why: noise level, room for groups, outlets and vibe. Those answers became this guide.</p>
+    <p>Study Spots@Penn is a project that helps students find the right place to study on campus. It ranks study spots using ratings from Penn students, shows what each one is like (noise level, room for groups, outlets, food and hours), and maps where they are.</p>
+    <p>It started from a survey asking students where they like to study and why, and it keeps learning: new ratings from the review form are added to each spot's score.</p>
     <p><b>Scores</b> are out of 10 (the average 1–5 star survey rating × 2). Spots marked <span class="badge badge-survey">Survey</span> were on the original survey map. Spots marked <b>New</b> haven't been rated yet: their descriptions are a starting point until students review them.</p>
     <p class="muted small">Hours are typical semester hours and change during breaks and finals. Check the official link on each spot before you go.</p>
     <p id="reviewCta"></p>
@@ -188,6 +189,7 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="assets/icons.js"></script>
+<script src="assets/reviews.js"></script>
 <script src="data/campuses.js"></script>
 <script src="data/penn.js"></script>
 <script src="app.js"></script>
