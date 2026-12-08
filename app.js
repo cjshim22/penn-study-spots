@@ -365,7 +365,6 @@ function render() {
 }
 
 function go(view) {
-  if (view === "map" && isDesktop()) view = "rankings";
   state.view = view;
   render();
   $("#main").scrollTop = 0;
