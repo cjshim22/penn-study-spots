@@ -499,10 +499,9 @@ L.control.zoom({ position: "topright" }).addTo(map);
 if (window.NO_TILES) {
   document.body.classList.add("no-tiles");
   $(".map-pane").insertAdjacentHTML("beforeend", `<div class="map-note">Preview mode: the street map loads on the live website. Pins are in their real locations.</div>`);
-} else L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  subdomains: "abcd",
-  maxZoom: 20,
+} else L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19,
 }).addTo(map);
 for (const s of spots) {
   const t = TYPES[s.type] || TYPES.library;
