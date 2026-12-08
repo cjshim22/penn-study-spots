@@ -104,6 +104,7 @@ registerCampus({
   },
   {
     id: "houston-hall",
+    commonsPhoto: "The_Spruce_Street_Entrance_of_the_Houston_Hall_of_the_University_of_Pennsylvania.jpg",
     name: "Houston Hall",
     short: "Houston Hall",
     building: "3417 Spruce St",
@@ -152,6 +153,7 @@ registerCampus({
   },
   {
     id: "harrison",
+    commonsPhoto: "Harrison_College_House.jpg",
     name: "Harrison College House",
     short: "Harrison",
     building: "3910 Irving St",
@@ -167,6 +169,7 @@ registerCampus({
   },
   {
     id: "steinberg-dietrich",
+    commonsPhoto: "The_Wharton_School_-_UPenn_20240528.jpg",
     survey: true,
     name: "Steinberg-Dietrich Hall",
     short: "SH-DH",
@@ -232,6 +235,7 @@ registerCampus({
   },
   {
     id: "singh-center",
+    commonsPhoto: "Singh_Center_for_Nanotechnology_-_UPenn_(53590619770).jpg",
     name: "Singh Center for Nanotechnology",
     short: "Singh Center",
     building: "3205 Walnut St",
@@ -247,6 +251,7 @@ registerCampus({
   },
   {
     id: "education-commons",
+    commonsPhoto: "Franklin_Field_(Philadelphia)-exterior.JPG",
     name: "Education Commons",
     short: "Education Commons",
     building: "Weightman Hall, Franklin Field",
@@ -262,6 +267,7 @@ registerCampus({
   },
   {
     id: "math-physics-library",
+    commonsPhoto: "David_Rittenhouse_Laboratory_-_UPenn_(53590618895).jpg",
     name: "Math/Physics/Astronomy Library",
     short: "DRL Library",
     building: "David Rittenhouse Lab, 209 S 33rd St",
@@ -277,6 +283,7 @@ registerCampus({
   },
   {
     id: "annenberg",
+    commonsPhoto: "Annenberg_School_for_Communication_-_UPenn_20240528.jpg",
     name: "Annenberg School Library",
     short: "Annenberg",
     building: "3620 Walnut St",
@@ -292,6 +299,7 @@ registerCampus({
   },
   {
     id: "arch",
+    commonsPhoto: "Gabled_brick_facade_of_the_ARCH,_University_of_Pennsylvania,_Philadelphia.jpg",
     name: "ARCH Building",
     short: "ARCH",
     building: "3601 Locust Walk",
@@ -323,6 +331,7 @@ registerCampus({
   },
   {
     id: "college-green",
+    commonsPhoto: "UPenn_College_Green_2005.jpg",
     name: "College Green",
     short: "College Green",
     building: "In front of Van Pelt, Locust Walk",
@@ -370,6 +379,7 @@ registerCampus({
   },
   {
     id: "perry-world-house",
+    commonsPhoto: "Perry_World_House_at_the_University_of_Pennsylvania.jpg",
     name: "Perry World House",
     short: "Perry World House",
     building: "3803 Locust Walk",
@@ -385,6 +395,7 @@ registerCampus({
   },
   {
     id: "penn-bookstore",
+    commonsPhoto: "PENN_BOOKSTORE_20240528.jpg",
     name: "Penn Bookstore Café",
     short: "Bookstore Café",
     building: "3601 Walnut St",
