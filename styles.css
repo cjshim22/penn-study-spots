@@ -312,6 +312,7 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .leaflet-tooltip.pin-label { background: rgba(255,255,255,.92); border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.2); color: var(--navy); font: 600 11.5px Inter, sans-serif; padding: 2px 7px; border-radius: 6px; display: none; white-space: nowrap; }
 .leaflet-tooltip.pin-label::before { display: none; }
 .show-labels .leaflet-tooltip.pin-label { display: block; }
+.show-labels .leaflet-tooltip.pin-label.label-hidden { visibility: hidden; }
 
 /* ================= Icons & cover art (no emojis) ================= */
 .ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }

@@ -352,6 +352,7 @@ function renderMap() {
     if (!ids.has(s.id) && map.hasLayer(m)) m.remove();
     m.getElement()?.classList.toggle("selected", state.selected === s.id);
   }
+  setTimeout(declutterLabels, 0); // the set of pins changed, so re-check which labels overlap
 }
 
 function render() {
@@ -534,7 +535,26 @@ function refreshMap() {
     mapFitted = true;
   }
   if (pendingFocus) { map.setView(pendingFocus, Math.max(map.getZoom(), 17)); pendingFocus = null; }
+  declutterLabels();
 }
+// Where pins sit close together, their name labels would overlap. Show the label of the
+// higher-rated spot and hide the other one (its name still shows when you hover or tap the pin).
+function declutterLabels() {
+  if (!mapVisible()) return;
+  const shown = [];
+  const order = [...spots].sort((a, b) => (score(b) ?? -1) - (score(a) ?? -1));
+  for (const s of order) {
+    const el = markers[s.id] && markers[s.id].getTooltip() && markers[s.id].getTooltip().getElement();
+    if (!el) continue;
+    el.classList.remove("label-hidden");
+    const r = el.getBoundingClientRect();
+    if (!r.width) continue;
+    const hit = shown.some((q) => r.left < q.right + 2 && q.left < r.right + 2 && r.top < q.bottom + 2 && q.top < r.bottom + 2);
+    if (hit) el.classList.add("label-hidden");
+    else shown.push(r);
+  }
+}
+map.on("zoomend moveend", declutterLabels);
 function focusMap(latlng) {
   if (!mapVisible()) { pendingFocus = latlng; return; }
   const zoom = Math.max(map.getZoom(), 17);
