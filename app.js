@@ -13,7 +13,7 @@ const CONFIG = {
   // Photos: put a photo named after the spot's id in assets/photos/ (e.g. assets/photos/van-pelt.jpg)
   photoFolder: "assets/photos/",
   // Where "Suggest a spot" goes. A Google Form link works great here too.
-  suggestSpotUrl: "https://github.com/cjshim22/penn-study-spots/issues/new?template=suggest-a-spot.yml",
+  suggestSpotUrl: "https://docs.google.com/forms/d/1gLY4Fl12pKk4D68hIwMT77orTuEsELm3_gAh6eFCgW8/viewform",
   defaultCampus: "penn",
 };
 
